@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>{{ project_title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .student-info {
+            text-align: center;
+            font-style: italic;
+            color: #3366cc;
+            margin-bottom: 30px;
+        }
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        table.data-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        table.data-table th,
+        table.data-table td {
+            border: 1px solid #cccccc;
+            padding: 4px 8px;
+            text-align: left;
+        }
+        table.data-table th {
+            font-weight: bold;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ project_title }}</h1>
+    <div class="student-info">
+        {{ student_name }}, {{ student_group }}
+    </div>
+
+    <!-- Clients table -->
+    <h2>Таблиця "Клієнти"</h2>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID клієнта</th>
+            <th>Тип клієнта</th>
+            <th>Прізвище</th>
+            <th>Ім’я</th>
+            <th>По батькові</th>
+            <th>Адреса</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for c in clients %}
+            <tr>
+                <td>{{ c.client_id }}</td>
+                <td>{{ c.client_type }}</td>
+                <td>{{ c.last_name }}</td>
+                <td>{{ c.first_name }}</td>
+                <td>{{ c.middle_name }}</td>
+                <td>{{ c.address }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Phones table -->
+    <h2>Таблиця "Телефони"</h2>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Номер телефону</th>
+            <th>Клієнт</th>
+            <th>Тип клієнта</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for p in phones %}
+            <tr>
+                <td>{{ p.phone_number }}</td>
+                <td>{{ p.client.last_name }} {{ p.client.first_name }}</td>
+                <td>{{ p.client.client_type }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Tariffs table -->
+    <h2>Таблиця "Тарифи"</h2>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID тарифу</th>
+            <th>Тип дзвінка</th>
+            <th>Ціна за 1 хв, грн</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for t in tariffs %}
+            <tr>
+                <td>{{ t.tariff_id }}</td>
+                <td>{{ t.call_type }}</td>
+                <td>{{ t.price_per_minute }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Calls table -->
+    <h2>Таблиця "Розмови"</h2>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID розмови</th>
+            <th>Дата</th>
+            <th>Номер телефону</th>
+            <th>Клієнт</th>
+            <th>Хвилин</th>
+            <th>Тип дзвінка</th>
+            <th>Тариф, грн/хв</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for call in calls %}
+            <tr>
+                <td>{{ call.call_id }}</td>
+                <td>{{ call.call_date }}</td>
+                <td>{{ call.phone.phone_number }}</td>
+                <td>{{ call.phone.client.last_name }} {{ call.phone.client.first_name }}</td>
+                <td>{{ call.minutes }}</td>
+                <td>{{ call.tariff.call_type }}</td>
+                <td>{{ call.tariff.price_per_minute }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
